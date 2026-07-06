@@ -3,7 +3,7 @@ _transform: true
 
 services:
   - name: identity-access-service
-    url: http://10.128.0.4:8081
+    url: http://10.128.0.2:8081
     routes:
       - name: identity-auth-routes
         paths: [/api/v1/auth]
@@ -16,28 +16,28 @@ services:
         strip_path: false
 
   - name: core-customer-service
-    url: http://10.128.0.4:8082
+    url: http://10.128.0.2:8082
     routes:
       - name: customer-routes
         paths: [/api/v1/customers]
         strip_path: false
 
   - name: core-admin-service
-    url: http://10.128.0.4:8083
+    url: http://10.128.0.2:8083
     routes:
       - name: admin-routes
         paths: [/api/v1/admin]
         strip_path: false
 
   - name: core-accounting-service
-    url: http://10.128.0.4:8084
+    url: http://10.128.0.2:8084
     routes:
       - name: accounting-routes
         paths: [/api/v1/accounting]
         strip_path: false
 
   - name: core-account-service
-    url: http://10.128.0.4:8085
+    url: http://10.128.0.2:8085
     routes:
       - name: p2p-beneficiary-validation-route
         paths:
@@ -59,21 +59,21 @@ services:
         strip_path: false
 
   - name: document-service
-    url: http://10.128.0.4:8086
+    url: http://10.128.0.2:8086
     routes:
       - name: document-routes
         paths: [/api/v1/documents]
         strip_path: false
 
   - name: notification-service
-    url: http://10.128.0.4:8087
+    url: http://10.128.0.2:8087
     routes:
       - name: notification-routes
         paths: [/api/v1/notifications]
         strip_path: false
 
   - name: switch-batch-service
-    url: http://10.128.0.4:8016
+    url: http://10.128.0.2:8016
     routes:
       - name: switch-batch-upload
         methods: [POST, OPTIONS]
@@ -105,7 +105,7 @@ services:
         strip_path: false
 
   - name: switch-reporting-service
-    url: http://10.128.0.4:8019
+    url: http://10.128.0.2:8019
     routes:
       - name: switch-reporting-summary
         methods: [GET, OPTIONS]
