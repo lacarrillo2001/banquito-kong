@@ -14,6 +14,12 @@ Topologia prevista:
 - El Admin API de Kong queda publicado solo en `127.0.0.1:8001`.
 - El status endpoint queda publicado solo en `127.0.0.1:8100`.
 
+## Konga
+
+Se agrego `Konga` como consola adicional en `http://localhost:1337`.
+
+Nota: Konga esta archivado y no es compatible oficialmente con Kong 3.9, asi que se deja solo como GUI opcional para uso local.
+
 ## Archivos
 
 - `docker-compose.yml`: stack de Kong para VM separada

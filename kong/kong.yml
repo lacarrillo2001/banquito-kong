@@ -2,44 +2,44 @@ _format_version: "3.0"
 _transform: true
 
 services:
-  - name: identity-access-service
+  - name: core-identity-access-service
     url: http://10.128.0.2:8081
     routes:
-      - name: identity-auth-routes
+      - name: core-identity-auth-routes
         paths: [/api/v1/auth]
         strip_path: false
-      - name: identity-iam-routes
+      - name: core-identity-iam-routes
         paths: [/api/v1/iam]
         strip_path: false
-      - name: identity-onboarding-routes
+      - name: core-identity-onboarding-routes
         paths: [/api/v1/onboarding]
         strip_path: false
 
   - name: core-customer-service
     url: http://10.128.0.2:8082
     routes:
-      - name: customer-routes
+      - name: core-customer-routes
         paths: [/api/v1/customers]
         strip_path: false
 
   - name: core-admin-service
     url: http://10.128.0.2:8083
     routes:
-      - name: admin-routes
+      - name: core-admin-routes
         paths: [/api/v1/admin]
         strip_path: false
 
   - name: core-accounting-service
     url: http://10.128.0.2:8084
     routes:
-      - name: accounting-routes
+      - name: core-accounting-routes
         paths: [/api/v1/accounting]
         strip_path: false
 
   - name: core-account-service
     url: http://10.128.0.2:8085
     routes:
-      - name: p2p-beneficiary-validation-route
+      - name: core-p2p-beneficiary-validation-route
         paths:
           - /api/v1/accounts/transfers/p2p/beneficiary-validation
         methods:
@@ -51,24 +51,24 @@ services:
             config:
               minute: 30
               policy: local
-      - name: account-routes
+      - name: core-account-routes
         paths:
           - /api/v1/accounts
           - /api/v1/teller
           - /api/v1/switch-core
         strip_path: false
 
-  - name: document-service
+  - name: core-document-service
     url: http://10.128.0.2:8086
     routes:
-      - name: document-routes
+      - name: core-document-routes
         paths: [/api/v1/documents]
         strip_path: false
 
-  - name: notification-service
+  - name: core-notification-service
     url: http://10.128.0.2:8087
     routes:
-      - name: notification-routes
+      - name: core-notification-routes
         paths: [/api/v1/notifications]
         strip_path: false
 
