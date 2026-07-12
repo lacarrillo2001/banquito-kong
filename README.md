@@ -34,6 +34,19 @@ copy .env.example .env
 docker compose up -d
 ```
 
+## Despliegue en Google Cloud
+
+Para una VM en Google Cloud, ajusta solo el archivo `.env` y evita tocar `docker-compose.yml`.
+
+Variables principales:
+
+- `KONG_ADMIN_GUI_URL`: usa la IP publica o el dominio de la VM, por ejemplo `http://34.x.x.x:8002`
+- `KONG_PROXY_PORT`, `KONG_ADMIN_PORT`, `KONG_ADMIN_GUI_PORT`, `KONG_STATUS_PORT`: puertos expuestos en la VM
+- `KONGA_PORT` y `KONGA_TOKEN_SECRET`: acceso y seguridad de Konga
+- `TZ`, `KONG_PG_*` y `KONG_LOG_LEVEL`: configuracion general del stack
+
+Konga queda disponible en `http://<vm-ip>:1337` y Kong Manager en `http://<vm-ip>:8002`.
+
 ## Validacion rapida en `mapi`
 
 ```powershell
